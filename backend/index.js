@@ -6,7 +6,7 @@ const expressport = process.env.SERVERPORT;
 const bodyparser = require('body-parser');
 const mongoose = require('mongoose');
 const mongoport = process.env.MONGOPORT;
-const mongourl = 'mongodb://localhost:'+ mongoport + '/backend';
+const mongourl = process.env.MONGO_URL || 'mongodb://localhost:'+ mongoport + '/backend';
 
 const UserController = require('./controllers/UserController');
 const SongController = require('./controllers/SongController');
