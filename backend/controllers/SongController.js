@@ -14,7 +14,7 @@ const fs = require('fs');
 
 const mongoosePaginate = require('mongoose-pagination');
 
-const Song = require('../models/Song');
+const Song = require('../businessLayer/entities/Song');
 
 //Get song by id
 api.get('/song/:id', Auth.verifyAuth, (req, res)=>{

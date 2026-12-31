@@ -13,7 +13,7 @@ const Auth = require('../middlewares/authenticate');
 const multiparty = require('connect-multiparty');
 const upload = multiparty({uploadDir: './uploads/users'});
 
-const User = require('../models/User');
+const User = require('../businessLayer/entities/User');
 const { json } = require('body-parser');
 
 

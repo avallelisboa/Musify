@@ -12,9 +12,9 @@ const Auth = require('../middlewares/authenticate');
 const multiparty = require('connect-multiparty');
 const upload = multiparty({uploadDir: './uploads/artist'});
 
-const Artist = require('../models/Artist');
-const Album = require('../models/Album');
-const Song = require('../models/Song');
+const Artist = require('../businessLayer/entities/Artist');
+const Album = require('../businessLayer/entities/Album');
+const Song = require('../businessLayer/entities/Song');
 
 
 api.get('/artist/:id', Auth.verifyAuth, (req, res)=>{
