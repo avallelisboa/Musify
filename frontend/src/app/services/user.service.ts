@@ -18,13 +18,17 @@ export class UserService {
     return localStorage.getItem("token") as string;
   }
 
-  CheckSession():User{
+  CheckSession():User | null{
     let stored = localStorage.getItem("user");
 
-    if(stored != null){
+    if(stored == null) return null;
+
+    try{
       let user:User = JSON.parse(stored) as User;
-      return user;
-    }else return new User('','','','','','','');
+      return user && user.name ? user : null;
+    }catch{
+      return null;
+    }
   }
 
   UpdateUser(user:User):Observable<any>{

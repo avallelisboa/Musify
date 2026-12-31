@@ -9,21 +9,18 @@ import { UserService } from './services/user.service';
 })
 export class AppComponent implements OnInit{
   public title = 'Musify';
-  public user:User;
+  public user:User | null = null;
   public token;
   public errorMessage:string = "";
 
   constructor(
     private _userService:UserService
   ){
-    this.user = new User('','','','','','','');
     this.token = '';
   }
 
   ngOnInit():void{
-    let user = this._userService.CheckSession();
-    if (user.name != '')
-      this.user = user; 
+    this.user = this._userService.CheckSession();
   }
 
   userEvent(value:User): void{
@@ -39,11 +36,8 @@ export class AppComponent implements OnInit{
   logoutEvent(value:string): void{
     this.token = value;
     
-    this.user._id = '';
-    this.user.name = '';
-    this.user.lastname = '';
-    this.user.email = '';
-    this.user.password = '';
-    this.user.role = '';
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    this.user = null;
   }
 }

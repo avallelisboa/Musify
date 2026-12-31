@@ -68,8 +68,6 @@ as `ArtistBL` and `ArtistDAO`.
 Starting the containers and compiling Angular does not mean every application
 feature is complete. The current source has known integration issues:
 
-- Angular's root module does not import `HttpClientModule`, although services
-  require `HttpClient`.
 - Login is protected by authentication middleware, and that middleware and JWT
   handling contain errors.
 - Registration and profile-update requests have field, header, or route
